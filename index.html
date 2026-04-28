@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FFO → Structured FFO in IB · Field reference</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAEGklEQVR42t2XXWhcRRiGn5k5Z7PZ7G4SW4sopmpNhLZEJVB6U2+KiBasIATUWpGq1auIUkEF9ULxrt5YRO+kYu9EUlAQLwoFEX9aii2JTf2ptbbGms3PbjbZMzOfF3OSTTSJ+bXgwGHhzJ6Zd77v/b73HXWBrcJVHJqrPKJlf6kApcMvChAQAS9rDEAr0BqsRaQKWARBoYEYRQyRCUC8X2UAxiBuAvHjaNNCfEs75voNqEyMHy3jLg7ifr2EtyMosiiVDVFZFQBG412JuG0TTc88RG73TqL2jeG06ZDxKnbgPBOffUHl/Y9JzvT/Kwi1qCowCu/GKOzfS/Obz6Nbi/U5LyH/SoVnCkwtYejhA1Q+6kXrAji/zAgYjXejtLzxIsWXngrvrA08EEB8IKN4xAsoUM6jGjKohiyImwVsaQCMwbsShf37wuaJDSGPokAwo2dVsprKhhHc5StUez9Hk5/39AsD0BrxVeKbb6PlrRfCIpEJp/EetCY50Uflw15s309gDPEdHTTuvptM12Yqh47gyoPo6BqwbhkcSE+/7r2DND35YFgkMtOblw8epnTgdcRX03MIYNGqhYYdXdS+Oo1MVkOEFmDZ3ACUAknQ69Zz3Q+foIv5OuGMZuLT4wzetwetiygThdxPfWctwjiKxjQ9yylDo/G2SuNdXejmlMEm7XoijL5yCKUi0AZJ7D86pNL5AFZkJVrgyWzvDItI2tW0wp49T+3EGRS5uXMrBMAiKxAjATBEt7bVSygNc3J6AO/LoM0aqqEIiqjecGbUsft9CHCpCK21HOs5pr37D/yAAnDI2PjMnIQPWoqraiPmAaAQLPbCpfr+aRqijo0oGhbsbquWguRk/2wfIBB3dhDd2Iao2twp+htnlgfAC4osk8e+DqVmdFjUOVS2gXzPI3g/EjRB67oSGh26pdiVAvAo3Ugy0M/k8W9T+jswoRUXeh4l/0A3rvYb4sdBLCIJ4sp4W0IVisDiUmSeY8Nr81aAVPEXR8jtvX+6DU/N5brvwTRfi/9zGBKPLuTJ3LmFQs8TtL77Kv7KMJOnvkGZ3AoMSeoF1h9+m9yeXVBLIBOnpJwRsNIoGF3XDMCe/ZnLm3eBX1iMFq4nL2idY+jpl6l9+V3YPLHBhIhMt2LdWgybT72rJUSb2sju3IGXSj1ySwYgAhIhlQn+uPdxqkePQRzV3VDqjiQJTxAtE4AaTbxtC2AXrIrFeUKlEakBjqZ93RSefYx4a/u8f7f9P1L54Cjld44gpTHAzMsDteirWXoKLyPoqJnM9tvJbOskuukGVEMGXxrBnvuF2sk+klPf4+0wmqYZZoUVApjhlHAWoYqQzOjdgZmKGEU29IhFyPLSb0YuuFyl86i5cuslkNQuTrSWdzecMh3/h9vxX37wyobwrZ7XAAAAAElFTkSuQmCC">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --citadele-red: #E3002C;
+  --citadele-dark: #251F30;
+  --citadele-pink: #FFB3B3;
+  --citadele-grey: #675F6B;
+  --citadele-purple: #804F91;
+  --citadele-purple-50: #B29CC2;
+  --citadele-white: #F9F9F9;
+  --border: #E5E5E7;
+  --border-soft: #EFEFF1;
+  --bg: #FFFFFF;
+  --bg-soft: #F9F9F9;
+  --bg-system: #F4F1F6;
+  --bg-auto: #FFF3F4;
+  --bg-extract: #F0F7E8;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--bg-soft); }
+body {
+  font-family: 'Roboto', sans-serif;
+  color: var(--citadele-dark);
+  font-size: 14px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ============ HEADER ============ */
+header.site {
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  padding: 18px 32px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  position: sticky; top: 0; z-index: 50;
+}
+header.site .logo { display: inline-flex; align-items: center; }
+header.site .logo svg { height: 36px; width: auto; display: block; }
+header.site .meta { font-size: 12px; color: var(--citadele-grey); margin-left: auto; }
+header.site h1 {
+  font-size: 18px;
+  font-weight: 500;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+header.site h1 span.sub { color: var(--citadele-grey); font-weight: 400; }
+
+/* ============ INTRO ============ */
+.intro {
+  max-width: 1180px;
+  margin: 32px auto 8px;
+  padding: 0 32px;
+}
+.intro h2 {
+  font-size: 32px;
+  font-weight: 700;
+  margin: 0 0 8px;
+  letter-spacing: -0.02em;
+}
+.intro .lead {
+  font-size: 15px;
+  color: var(--citadele-grey);
+  max-width: 820px;
+  margin: 0 0 24px;
+}
+.intro .stats {
+  display: flex;
+  gap: 0;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: #fff;
+  overflow: hidden;
+  margin-bottom: 24px;
+  max-width: 820px;
+}
+.intro .stat {
+  flex: 1;
+  padding: 14px 18px;
+  border-right: 1px solid var(--border);
+}
+.intro .stat:last-child { border-right: none; }
+.intro .stat .num { font-size: 24px; font-weight: 700; line-height: 1; }
+.intro .stat .lbl { font-size: 11px; color: var(--citadele-grey); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 4px; }
+
+/* ============ LEGEND ============ */
+.legend {
+  max-width: 1180px;
+  margin: 0 auto 24px;
+  padding: 0 32px;
+}
+.legend-box {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 16px 20px;
+}
+.legend-box h3 {
+  margin: 0 0 12px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--citadele-grey);
+}
+.legend-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 8px 18px;
+  font-size: 13px;
+}
+.legend-grid b { font-weight: 500; }
+.legend-grid .pill { display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 3px; margin-right: 6px; font-weight: 500; vertical-align: 1px; }
+
+.pill-system   { background: var(--bg-system);  color: var(--citadele-purple); }
+.pill-auto     { background: var(--bg-auto);    color: var(--citadele-red); }
+.pill-extract  { background: var(--bg-extract); color: #4A6B1F; }
+.pill-required { background: var(--citadele-red); color: #fff; }
+
+/* ============ TOC ============ */
+.toc {
+  max-width: 1180px;
+  margin: 0 auto 32px;
+  padding: 0 32px;
+}
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 8px;
+}
+.toc a {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 10px 14px;
+  text-decoration: none;
+  color: var(--citadele-dark);
+  font-size: 13px;
+  transition: all .12s ease;
+}
+.toc a:hover {
+  border-color: var(--citadele-red);
+  transform: translateX(2px);
+}
+.toc a .num {
+  display: inline-flex;
+  align-items: center; justify-content: center;
+  width: 26px; height: 26px;
+  background: var(--citadele-dark);
+  color: #fff;
+  border-radius: 3px;
+  font-size: 12px;
+  font-weight: 700;
+  margin-right: 12px;
+  flex-shrink: 0;
+}
+.toc a.fallback .num { background: var(--citadele-grey); }
+
+/* ============ ORDER CARDS ============ */
+.orders {
+  max-width: 1180px;
+  margin: 0 auto 64px;
+  padding: 0 32px;
+}
+.order {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  margin-bottom: 24px;
+  overflow: hidden;
+  scroll-margin-top: 90px;
+}
+.order-head {
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid var(--border-soft);
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+.order-head .num {
+  display: inline-flex;
+  align-items: center; justify-content: center;
+  width: 36px; height: 36px;
+  background: var(--citadele-red);
+  color: #fff;
+  border-radius: 3px;
+  font-size: 16px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.order.fallback .order-head .num { background: var(--citadele-grey); }
+.order-head h3 {
+  margin: 4px 0 4px;
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  flex: 1;
+}
+.order-head .badges {
+  display: flex; gap: 6px; flex-wrap: wrap;
+}
+.badge {
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 3px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: var(--bg-soft);
+  color: var(--citadele-grey);
+  border: 1px solid var(--border);
+}
+.badge.country { background: #fff; }
+.badge.seg-private { background: #fff; color: var(--citadele-purple); border-color: var(--citadele-purple-50); }
+.badge.seg-corporate { background: #fff; color: var(--citadele-dark); }
+
+.order-body { padding: 16px 24px 22px; }
+
+.section-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--citadele-grey);
+  font-weight: 700;
+  margin: 14px 0 8px;
+}
+.section-label:first-child { margin-top: 0; }
+
+.intent-keywords { display: flex; flex-wrap: wrap; gap: 6px; }
+.kw {
+  font-family: 'Roboto Mono', monospace;
+  font-size: 11.5px;
+  background: var(--bg-soft);
+  padding: 3px 8px;
+  border-radius: 3px;
+  color: var(--citadele-dark);
+  border: 1px solid var(--border-soft);
+}
+.examples { font-size: 13px; color: var(--citadele-grey); padding-left: 0; list-style: none; margin: 0; }
+.examples li { padding: 3px 0 3px 16px; position: relative; }
+.examples li::before {
+  content: "›";
+  position: absolute; left: 4px; top: 3px;
+  color: var(--citadele-red);
+  font-weight: 700;
+}
+
+/* ============ FIELD TABLE ============ */
+table.fields {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 4px;
+  font-size: 13px;
+}
+table.fields th {
+  text-align: left;
+  font-weight: 500;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--citadele-grey);
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-soft);
+}
+table.fields td {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--border-soft);
+  vertical-align: top;
+}
+table.fields tr:last-child td { border-bottom: none; }
+table.fields td.field-name { font-family: 'Roboto Mono', monospace; font-size: 12px; white-space: nowrap; }
+table.fields td.field-label { font-weight: 400; }
+table.fields td.field-type {
+  font-family: 'Roboto Mono', monospace;
+  font-size: 11.5px;
+  color: var(--citadele-dark);
+}
+table.fields td.field-note { color: var(--citadele-grey); font-size: 12.5px; }
+
+.req-dot {
+  display: inline-block;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--citadele-red);
+  margin-right: 6px;
+  vertical-align: 1px;
+}
+.req-empty {
+  display: inline-block;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  margin-right: 6px;
+  vertical-align: 1px;
+}
+
+.flag {
+  display: inline-block;
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-weight: 500;
+  margin-left: 4px;
+}
+.flag-extract { background: var(--bg-extract); color: #4A6B1F; }
+.flag-system { background: var(--bg-system); color: var(--citadele-purple); }
+.flag-auto { background: var(--bg-auto); color: var(--citadele-red); }
+
+/* options & comments boxes */
+.options {
+  margin: 4px 0 0;
+  padding: 8px 10px;
+  background: var(--bg-soft);
+  border-left: 2px solid var(--citadele-pink);
+  border-radius: 0 3px 3px 0;
+  font-size: 12px;
+  color: var(--citadele-grey);
+}
+.options ul { margin: 0; padding-left: 16px; }
+
+.comments {
+  background: #FFF8EE;
+  border: 1px solid #F4E0BD;
+  border-radius: 3px;
+  padding: 10px 14px;
+  font-size: 12.5px;
+  margin-top: 4px;
+}
+.comments ul { margin: 4px 0 0; padding-left: 18px; }
+.comments li { color: var(--citadele-dark); }
+
+.access {
+  font-size: 12.5px;
+  color: var(--citadele-grey);
+}
+.access dl { margin: 0; }
+.access dt { font-weight: 500; color: var(--citadele-dark); margin-top: 4px; }
+.access dt:first-child { margin-top: 0; }
+.access dd { margin: 0 0 0 8px; }
+
+/* footer */
+footer {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 24px 32px 48px;
+  font-size: 12px;
+  color: var(--citadele-grey);
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 720px) {
+  header.site { padding: 14px 16px; flex-wrap: wrap; gap: 10px; }
+  header.site h1 { font-size: 14px; }
+  .intro, .toc, .orders, .legend, footer { padding-left: 16px; padding-right: 16px; }
+  .intro h2 { font-size: 24px; }
+  .intro .stats { flex-wrap: wrap; }
+  .intro .stat { flex: 1 1 50%; border-bottom: 1px solid var(--border); }
+  table.fields { font-size: 12px; }
+  table.fields th, table.fields td { padding: 6px 6px; }
+  .order-head { flex-wrap: wrap; }
+}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <span class="logo" aria-label="Citadele">
+    <svg viewBox="0 0 141.5 70.7" xmlns="http://www.w3.org/2000/svg" overflow="hidden">
+      <g><rect x="0" y="0" width="141.5" height="70.7" fill="#E3002C"/>
+      <g><g>
+        <path d="M32.6 34.9C32.6 31.7 34.1 29.9 36.5 29.9 37.4 29.9 38.1 30.2 39 30.6 39.3 30.8 39.6 30.7 40 29.7L40.3 29C40.6 28.2 40.6 27.8 40.3 27.7 39.2 27.1 37.6 26.7 36.1 26.7 32 26.7 28.9 30 28.9 35 28.9 40 32 43.3 36.1 43.3 37.5 43.3 39.3 42.9 40.3 42.3 40.7 42.1 40.6 41.8 40.3 41L40 40.1C39.6 39.1 39.3 39 39 39.2 38.1 39.6 37.4 39.9 36.5 39.9 34.1 39.9 32.6 38.2 32.6 34.9" fill="#FFFFFF"/>
+        <path d="M78.1 34.7C77.7 34.2 77.1 34 76.5 34 75.2 34 74.5 35.2 74.5 37.4 74.5 38.6 74.8 39.4 75.1 39.9 75.4 40.3 76 40.5 76.5 40.5 77.1 40.5 77.6 40.4 77.8 40.1 78 39.9 78.1 39.5 78.1 38.8 78.1 38.8 78.1 34.7 78.1 34.7ZM81.7 42.4C81.7 42.8 81.5 43 80.3 43L80.2 43C78.9 43 78.7 42.9 78.6 42.6 78.5 42.4 78.5 42.2 78.4 42 77.7 42.8 76.9 43.3 75.6 43.3 72.6 43.3 70.7 41 70.7 37.4 70.7 33.5 72.7 31.2 75.7 31.2 76.5 31.2 77.3 31.5 77.9 31.9L77.9 26.8C77.9 26.5 77.9 26.3 79.6 26.3L80 26.3C81.6 26.3 81.7 26.4 81.7 26.8L81.7 42.4Z" fill="#FFFFFF"/>
+        <path d="M100 42.5C100 42.8 99.8 43 98.3 43L98.2 43C96.5 43 96.5 42.9 96.5 42.5L96.5 26.8C96.5 26.5 96.5 26.3 98.2 26.3L98.3 26.3C99.9 26.3 100 26.4 100 26.8L100 42.5Z" fill="#FFFFFF"/>
+        <path d="M91 36.1C90.9 34.9 90.5 33.8 89.3 33.8 88.3 33.8 87.5 34.6 87.4 36.1L91 36.1ZM87.4 38.3C87.6 39.7 88.5 40.4 89.9 40.4 91 40.4 92 40.2 93.1 39.6 93.4 39.5 93.6 39.6 93.8 40.4L94 40.8C94.3 41.6 94.2 41.8 94 42 92.6 42.8 91.2 43.1 89.6 43.1 86 43.1 83.8 40.9 83.8 37.2 83.8 33.6 85.9 31 89.4 31 92.9 31 94.7 33.5 94.7 37 94.7 38.2 94.6 38.3 94.2 38.3 94.2 38.3 87.4 38.3 87.4 38.3Z" fill="#FFFFFF"/>
+        <path d="M109.1 36.1C109 34.9 108.5 33.8 107.4 33.8 106.4 33.8 105.6 34.6 105.5 36.1L109.1 36.1ZM105.5 38.3C105.7 39.7 106.6 40.4 108 40.4 109.1 40.4 110.1 40.2 111.2 39.6 111.4 39.5 111.7 39.6 111.9 40.4L112.1 40.8C112.4 41.6 112.3 41.8 112.1 42 110.7 42.8 109.3 43.1 107.6 43.1 104 43.1 101.8 40.9 101.8 37.2 101.8 33.6 103.8 31 107.4 31 110.9 31 112.7 33.5 112.7 37 112.7 38.2 112.6 38.3 112.2 38.3 112.2 38.3 105.5 38.3 105.5 38.3Z" fill="#FFFFFF"/>
+        <path d="M68.7 42.4C68.7 42.8 68.5 43 67.3 43L67.1 43C65.8 43 65.6 42.9 65.5 42.6 65.5 42.4 65.4 42.2 65.3 42 64.6 42.8 63.8 43.3 62.6 43.3 59.7 43.3 57.8 41.1 57.8 37.5 57.8 33.5 60.1 31.2 62.8 31.2 63.9 31.2 64.9 31.7 65.4 32.3L65.4 31.8C65.4 31.6 65.5 31.4 66.8 31.4L66.9 31.4C68.3 31.4 68.5 31.5 68.5 31.9L68.5 42.4 68.7 42.4ZM65.1 34.8C64.8 34.3 64.2 34 63.5 34 62.2 34 61.5 35.2 61.5 37.3 61.5 39.1 62 40.4 63.4 40.4 64 40.4 64.4 40.3 64.6 40 64.9 39.7 65 39.3 65 38.5L65.1 34.8 65.1 34.8Z" fill="#FFFFFF"/>
+        <path d="M52 27.9C53.3 27.9 53.4 27.9 53.4 28.4L53.4 31.3 55.7 31.3C56 31.3 56.1 31.4 56.1 32.5L56.1 32.7C56.1 33.8 56 33.9 55.7 33.9L53.4 33.9 53.4 39.2C53.4 40.1 53.6 40.6 54.4 40.6 54.8 40.6 55.2 40.5 55.6 40.4 56 40.2 56.1 40.4 56.4 41.4L56.5 41.6C56.8 42.6 56.7 42.7 56.3 42.9 55.6 43.2 54.6 43.4 53.7 43.4 50.8 43.4 50 42 50 39.4L50 34 48.7 34C48.4 34 48.3 33.9 48.3 32.8L48.3 32.6C48.3 31.5 48.4 31.4 48.7 31.4L50.2 31.4C50.4 30.5 50.7 29.1 50.8 28.5 50.8 28 50.9 27.9 52 27.9" fill="#FFFFFF"/>
+        <path d="M44.4 26.1C45.5 26.1 46.4 27 46.4 28 46.4 29 45.6 29.9 44.4 29.9 43.3 29.9 42.4 29 42.4 28 42.4 27 43.3 26.1 44.4 26.1M44.5 31.3C46.1 31.3 46.2 31.4 46.2 31.8L46.2 42.5C46.2 42.9 46.1 43 44.5 43L44.4 43C42.7 43 42.6 42.9 42.6 42.5L42.6 31.8C42.6 31.5 42.6 31.3 44.5 31.3L44.5 31.3Z" fill="#FFFFFF"/>
+      </g></g></g>
+    </svg>
+  </span>
+  <h1>FFO → Structured FFO in IB <span class="sub">· Field reference for AI agent</span></h1>
+  <span class="meta">v1.0 · April 2026</span>
+</header>
+
+<section class="intro">
+  <h2>Structured FFO field catalogue</h2>
+  <p class="lead">
+    Reference for routing customer free-text orders to the correct structured FFO and pre-filling fields.
+    Each order lists its required fields, types, intent keywords, and which fields the AI agent should attempt
+    to extract from the customer's free-text message.
+  </p>
+  <div class="stats">
+    <div class="stat"><div class="num">12</div><div class="lbl">Structured orders</div></div>
+    <div class="stat"><div class="num">86</div><div class="lbl">Total fields catalogued</div></div>
+    <div class="stat"><div class="num">3</div><div class="lbl">Countries (LV · EE · LT)</div></div>
+    <div class="stat"><div class="num">1</div><div class="lbl">Free-form fallback</div></div>
+  </div>
+</section>
+
+<section class="legend">
+  <div class="legend-box">
+    <h3>Legend</h3>
+    <div class="legend-grid">
+      <div><span class="req-dot"></span><b>Required field</b> — must be set before submit</div>
+      <div><span class="req-empty"></span><b>Optional field</b> — may be left blank</div>
+      <div><span class="flag flag-extract">extract</span><b>AI extracts from text</b> — try to parse from customer's message</div>
+      <div><span class="flag flag-system">system</span><b>System-generated</b> — never asked from user</div>
+      <div><span class="flag flag-auto">auto</span><b>Auto from bank data</b> — pre-filled, never asked</div>
+    </div>
+  </div>
+</section>
+
+<section class="toc">
+  <div class="toc-grid">
+    <a href="#order-1"><span class="num">1</span>Instant payment limit change</a>
+    <a href="#order-2"><span class="num">2</span>Open C Smart bundle for minor</a>
+    <a href="#order-3"><span class="num">3</span>Guaranteed compensation application</a>
+    <a href="#order-4"><span class="num">4</span>Cardholder dispute</a>
+    <a href="#order-5"><span class="num">5</span>Payment recall</a>
+    <a href="#order-6"><span class="num">6</span>Payment investigation</a>
+    <a href="#order-7"><span class="num">7</span>Order payment confirmation / SWIFT copy</a>
+    <a href="#order-8"><span class="num">8</span>Claim on unsuccessful operation in ATM</a>
+    <a href="#order-9"><span class="num">9</span>Reference application form</a>
+    <a href="#order-10"><span class="num">10</span>Account and/or card close order</a>
+    <a href="#order-11"><span class="num">11</span>Identification document image submission</a>
+    <a href="#order-12"><span class="num">12</span>Submit 'Know Your Client' documents</a>
+    <a href="#order-0" class="fallback"><span class="num">0</span>Free-form Order to the bank (fallback)</a>
+  </div>
+</section>
+
+<section class="orders">
+
+<!-- ===================== ORDER 1 ===================== -->
+<article class="order" id="order-1">
+  <div class="order-head">
+    <span class="num">1</span>
+    <h3>Instant payment limit change</h3>
+    <div class="badges">
+      <span class="badge country">LV</span><span class="badge country">EE</span><span class="badge country">LT</span>
+      <span class="badge seg-private">Private</span><span class="badge seg-corporate">Corporate</span>
+    </div>
+  </div>
+  <div class="order-body">
+    <div class="section-label">Intent keywords</div>
+    <div class="intent-keywords">
+      <span class="kw">instant payment</span><span class="kw">payment limit</span><span class="kw">change limit</span>
+      <span class="kw">increase limit</span><span class="kw">decrease limit</span><span class="kw">tūlītējs maksājums</span><span class="kw">limita maiņa</span>
+    </div>
+
+    <div class="section-label">Example customer messages</div>
+    <ul class="examples">
+      <li>"I want to increase my instant payment limit"</li>
+      <li>"Please change my instant payment daily limit to 5000 EUR"</li>
+      <li>"Lower my SEPA instant limit"</li>
+    </ul>
+
+    <div class="section-label">Access rights</div>
+    <div class="access"><dl>
+      <dt>Private</dt><dd>Controls own account; all accounts must have FULL rights</dd>
+      <dt>Corporate</dt><dd>All accounts FULL rights. FULL rights in agreement for: FFO, Questionnaire, Open Account</dd>
+    </dl></div>
+
+    <div class="section-label">Fields</div>
+    <table class="fields">
+      <thead><tr><th style="width:40px"></th><th>Field</th><th>Label</th><th style="width:140px">Type</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td><span class="req-dot"></span></td><td class="field-name">document_number</td><td>Document number</td><td class="field-type">system <span class="flag flag-system">system</span></td><td class="field-note">Auto-generated by system</td></tr>
+        <tr><td><span class="req-empty"></span></td><td class="field-name">existing_instant_payment_limit</td><td>Existing instant payment limit</td><td class="field-type">auto <span class="flag flag-auto">auto</span></td><td class="field-note">Pre-filled by the bank</td></tr>
+        <tr><td><span class="req-dot"></span></td><td class="field-name">new_instant_payment_limit</td><td>New instant payment limit</td><td class="field-type">amount <span class="flag flag-extract">extract</span></td><td class="field-note">Numeric value the customer wants to set</td></tr>
+      </tbody>
+    </table>
+  </div>
+</article>
+
+<!-- ===================== ORDER 2 ===================== -->
+<article class="order" id="order-2">
+  <div class="order-head">
+    <span class="num">2</span>
+    <h3>Open C Smart bundle for minor</h3>
+    <div class="badges">
+      <span class="badge country">LV</span><span class="badge country">EE</span><span class="badge country">LT</span>
+      <span class="badge seg-private">Private</span>
+    </div>
+  </div>
+  <div class="order-body">
+    <div class="section-label">Intent keywords</div>
+    <div class="intent-keywords">
+      <span class="kw">open account for child</span><span class="kw">minor account</span><span class="kw">C Smart bundle</span>
+      <span class="kw">child account</span><span class="kw">account for my son</span><span class="kw">account for my daughter</span><span class="kw">konts bērnam</span>
+    </div>
+
+    <div class="section-label">Example customer messages</div>
+    <ul class="examples">
+      <li>"I want to open an account for my child"</li>
+      <li>"Please open a C Smart bundle for my daughter"</li>
+      <li>"How do I get an account for my minor son?"</li>
+    </ul>
+
+    <div class="section-label">Access rights</div>
+    <div class="access"><dl>
+      <dt>Private only</dt>
+      <dd>Only for residents · User must be &gt;18 years old · Controls own account · FULL rights for all IB products</dd>
+    </dl></div>
+
+    <div class="section-label">Fields</div>
+    <table class="fields">
+      <thead><tr><th style="width:40px"></th><th>Field</th><th>Label</th><th style="width:160px">Type</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td><span class="req-dot"></span></td><td class="field-name">document_number</td><td>Document number</td><td class="field-type">system <span class="flag flag-system">system</span></td><td class="field-note"></td></tr>
+        <tr><td><span class="req-dot"></span></td><td class="field-name">applicant_role</td><td>Information about parent/guardian</td><td class="field-type">radio <span class="flag flag-extract">extract</span></td><td class="field-note">Parent · Guardian</td></tr>
+        <tr><td><span class="req-dot"></span></td><td class="field-name">child_name</td><td>Child's name</td><td class="field-type">text <span class="flag flag-extract">extract</span></td><td class="field-note"></td></tr>
+        <tr><td><span class="req-dot"></span></td><td class="field-name">child_surname</td><td>Child's surname</td><td class="field-type">text <span class="flag flag-extract">extract</span></td><td class="field-note"></td></tr>
+        <tr><td><span class="req-dot"></span></td><td class="field-name">child_personal_code</td><td>Child's personal code</td><td class="field-type">text <span class="flag flag-extract">extract</span></td><td class="field-note">National personal ID code</td></tr>
+        <tr><td><span class="req-dot"></span></td><td class="field-name">child_phone_number</td><td>Child's phone number</td><td class="field-type">text <span class="flag flag-extract">extract</span></td><td class="field-note"></td></tr>
+        <tr><td><span class="req-dot"></span></td><td class="field-name">child_email</td><td>E-mail</td><td class="field-type">text <span class="flag flag-extract">extract</span></td><td class="field-note"></td></tr>
+        <tr><td><span class="req-dot"></span></td><td class="field-name">child_address</td><td>Address</td><td class="field-type">textarea <span class="flag flag-extract">extract</span></td><td class="field-note">Defaults to parent's address</td></tr>
+        <tr><td><span class="req-dot"></span></td><td class="field-name">child_country_of_birth</td><td>Child's country of birth</td><td class="field-type">select <span class="flag flag-extract">extract</span></td><td class="field-note"></td></tr>
+        <tr><td><span class="req-dot"></span></td><td class="field-name">child_tax_resident_lv_only</td><td>Is your child a tax resident only of the Republic of Latvia?</td><td class="field-type">radio <span class="flag flag-extract">extract</span></td><td class="field-note">Yes · No</td></tr>
+        <tr><td><span class="req-dot"></span></td><td class="field-name">monthly_income_amount</td><td>Monthly income amount</td><td class="field-type">amount <span class="flag flag-extract">extract</span></td><td class="field-note"></td></tr>
+        <tr><td><span class="req-dot"></span></td><td class="field-name">confirm_not_pep</td><td>I confirm me and my child are not politically exposed persons</td><td class="field-type">checkbox</td><td class="field-note">Confirmation only — never asked from text</td></tr>
+        <tr><td><span class="req-dot"></span></td><td class="field-name">confirm_actual_owner</td><td>I confirm my child is the actual owner of the funds</td><td class="field-type">checkbox</td><td class="field-note">Confirmation only</td></tr>
+        <tr><td><span class="req-dot"></span></td><td class="field-name">accounts_in_other_banks</td><td>Accounts in other Banks</td><td class="field-type">radio <span class="flag flag-extract">extract</span></td><td class="field-note">Yes · No</td></tr>
+        <tr><td><span class="req-dot"></span></td><td class="field-name">card_send_to</td><td>Card send to</td><td class="field-type">textarea <span class="flag flag-extract">extract</span></td><td class="field-note">Delivery address for the card</td></tr>
+        <tr><td><span class="req-dot"></span></td><td class="field-name">document_submission</td><td>Document submission</td><td class="field-type">file_upload</td><td class="field-note">ID / passport / birth cert / Orphan's Court decision</td></tr>
+      </tbody>
+    </table>
+  </div>
+</article>
+
+<!-- ===================== ORDER 3 ===================== -->
+<article class="order" id="order-3">
+  <div class="order-head">
+    <span class="num">3</span>
+    <h3>Guaranteed compensation application</h3>
+    <div class="badges">
+      <span class="badge country">LV</span>
+      <span class="badge seg-private">Private</span><span class="badge seg-corporate">Corporate</span>
+    </div>
+  </div>
+  <div class="order-body">
+    <div class="section-label">Intent keywords</div>
+    <div class="intent-keywords">
+      <span class="kw">guaranteed compensation</span><span class="kw">deposit guarantee</span>
+      <span class="kw">Bank of Latvia compensation</span><span class="kw">garantētā atlīdzība</span><span class="kw">noguldījumu garantija</span>
+    </div>
+
+    <div class="section-label">Example customer messages</div>
+    <ul class="examples">
+      <li>"I want to apply for guaranteed compensation"</li>
+      <li>"How do I claim deposit insurance compensation?"</li>
+      <li>"Submit a compensation application to the Bank of Latvia"</li>
+    </ul>
+
+    <div class="section-label">Fields</div>
+    <table class="fields">
+      <thead><tr><th style="width:40px"></th><th>Field</th><th>Label</th><th style="width:140px">Type</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td><span class="req-dot"></span></td><td class="field-name">document_number</td><td>Document number</td><td class="field-type">system <span class="flag flag-system">system</span></td><td class="field-note"></td></tr>
+        <tr><td><span class="req-dot"></span></td><td class="field-name">account_number_for_compensation</td><td>Account number for receiving compensation</td><td class="field-type">account_select <span class="flag flag-extract">extract</span></td><td class="field-note">Customer's own account</td></tr>
+        <tr><td><span class="req-dot"></span></td><td class="field-name">application_for_compensation_from</td><td>Application for compensation claim from</td><td class="field-type">select <span class="flag flag-extract">extract</span></td><td class="field-note">Failed institution being claimed against. <b>Fixed 3-option list</b>; selection does not change any other field.</td></tr>
+        <tr><td colspan="5"><div class="options"><b>Options:</b><ul>
+          <li>AS "Latvijas Krājbanka", reg. No. 40003098527</li>
+          <li>AS "PNB Banka", reg. No. 40003072918</li>
+          <li>AS "ABLV Bank", reg. No. 50003149401</li>
+        </ul></div></td></tr>
+        <tr><td><span class="req-empty"></span></td><td class="field-name">citadele_bic_code</td><td>AS Citadele Banka BIC code</td><td class="field-type">auto <span class="flag flag-auto">auto</span></td><td class="field-note">Always PARXLV22</td></tr>
+        <tr><td><span class="req-empty"></span></td><td class="field-name">client_name</td><td>Client's name</td><td class="field-type">auto <span class="flag flag-auto">auto</span></td><td class="field-note">From customer master data</td></tr>
+        <tr><td><span class="req-empty"></span></td><td class="field-name">identity_number</td><td>Identity number</td><td class="field-type">auto <span class="flag flag-auto">auto</span></td><td class="field-note">From customer master data</td></tr>
+        <tr><td><span class="req-empty"></span></td><td class="field-name">date_of_birth</td><td>Date of birth</td><td class="field-type">auto <span class="flag flag-auto">auto</span></td><td class="field-note">From customer master data</td></tr>
+        <tr><td><span class="req-empty"></span></td><td class="field-name">document_issuing_country_code</td><td>Document issuing country code</td><td class="field-type">auto <span class="flag flag-auto">auto</span></td><td class="field-note">From customer master data</td></tr>
+        <tr><td><span class="req-empty"></span></td><td class="field-name">id_document_number</td><td>ID document number</td><td class="field-type">auto <span class="flag flag-auto">auto</span></td><td class="field-note">From customer master data</td></tr>
+      </tbody>
+    </table>
+  </div>
+</article>
+
+<!-- ===================== ORDER 4 ===================== -->
+<article class="order" id="order-4">
+  <div class="order-head">
+    <span class="num">4</span>
+    <h3>Cardholder dispute</h3>
+    <div class="badges">
+      <span class="badge country">LV</span><span class="badge country">EE</span><span class="badge country">LT</span>
+      <span class="badge seg-private">Private</span><span class="badge seg-corporate">Corporate</span>
+    </div>
+  </div>
+  <div class="order-body">
+    <div class="section-label">Intent keywords</div>
+    <div class="intent-keywords">
+      <span class="kw">dispute</span><span class="kw">card dispute</span><span class="kw">chargeback</span>
+      <span class="kw">wrong charge</span><span class="kw">fraudulent transaction</span><span class="kw">didn't make this purchase</span><span class="kw">apstrīdēt darījumu</span>
+    </div>
+
+    <div class="section-label">Example customer messages</div>
+    <ul class="examples">
+      <li>"I want to dispute a charge on my card"</li>
+      <li>"There's a transaction on my card I didn't make"</li>
+      <li>"The merchant charged me twice"</li>
+    </ul>
+
+    <div class="section-label">Fields</div>
+    <table class="fields">
+      <thead><tr><th style="width:40px"></th><th>Field</th><th>Label</th><th style="width:140px">Type</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td><span class="req-dot"></span></td><td class="field-name">document_number</td><td>Document number</td><td class="field-type">system <span class="flag flag-system">system</span></td><td class="field-note"></td></tr>
+        <tr><td><span class="req-dot"></span></td><td class="field-name">card_number</td><td>Card Number</td><td class="field-type">card_select <span class="flag flag-extract">extract</span></td><td class="field-note">Customer's own card; last 4 digits often mentioned in free text</td></tr>
+        <tr><td><span class="req-dot"></span></td><td class="field-name">deal_date_and_time</td><td>Deal date and time</td><td class="field-type">datetime <span class="flag flag-extract">extract</span></td><td class="field-note"></td></tr>
+        <tr><td><span class="req-dot"></span></td><td class="field-name">merchant_name</td><td>Merchant name</td><td class="field-type">text <span class="flag flag-extract">extract</span></td><td class="field-note"></td></tr>
+        <tr><td><span class="req-dot"></span></td><td class="field-name">amount</td><td>Amount</td><td class="field-type">amount <span class="flag flag-extract">extract</span></td><td class="field-note"></td></tr>
+        <tr><td><span class="req-dot"></span></td><td class="field-name">currency</td><td>Currency</td><td class="field-type">select <span class="flag flag-extract">extract</span></td><td class="field-note"></td></tr>
+        <tr><td><span class="req-dot"></span></td><td class="field-name">deal_authorization_code</td><td>Deal authorization code (6 digits)</td><td class="field-type">text <span class="flag flag-extract">extract</span></td><td class="field-note">Rarely in customer's free text — likely needs follow-up</td></tr>
+        <tr><td><span class="req-dot"></span></td><td class="field-name">disputable_deal_description</td><td>Disputable deal description</td><td class="field-type">select <span class="flag flag-extract">extract</span></td><td class="field-note">Reason for the dispute. <b>Fixed 8-option list</b>; selection does not change any other field.</td></tr>
+        <tr><td colspan="5"><div class="options"><b>Options:</b><ul>
+          <li>I didn't receive the requested cash from ATM</li>
+          <li>The same amount was withdrawn from my card account more than once</li>
+          <li>I made a deal with the indicated merchant, but paid by other means</li>
+          <li>I neither made nor authorized anyone else to make deal/s with the indicated merchant</li>
+          <li>Neither me, nor any other authorized person have not received the ordered good/service</li>
+          <li>Please send me a copy of sales slip</li>
+          <li>The merchant hasn't returned the deal amount yet.</li>
+          <li>Other reason</li>
+        </ul></div></td></tr>
+        <tr><td><span class="req-dot"></span></td><td class="field-name">deal_details</td><td>Deal details</td><td class="field-type">textarea <span class="flag flag-extract">extract</span></td><td class="field-note">Free-text explanation</td></tr>
+        <tr><td><span class="req-empty"></span></td><td class="field-name">supporting_documents</td><td>Supporting documents</td><td class="field-type">file_upload</td><td class="field-note"></td></tr>
+      </tbody>
+    </table>
+  </div>
+</article>
+
+<!-- ===================== ORDER 5 ===================== -->
+<article class="order" id="order-5">
+  <div class="order-head">
+    <span class="num">5</span>
+    <h3>Payment recall</h3>
+    <div class="badges">
+      <span class="badge country">LV</span><span class="badge country">EE</span><span class="badge country">LT</span>
+      <span class="badge seg-private">Private</span><span class="badge seg-corporate">Corporate</span>
+    </div>
+  </div>
+  <div class="order-body">
+    <div class="section-label">Intent keywords</div>
+    <div class="intent-keywords">
+      <span class="kw">recall payment</span><span class="kw">cancel payment</span><span class="kw">reverse payment</span>
+      <span class="kw">get my payment back</span><span class="kw">atsaukt maksājumu</span><span class="kw">atcelt maksājumu</span>
+    </div>
+
+    <div class="section-label">Example customer messages</div>
+    <ul class="examples">
+      <li>"I sent the payment to the wrong person, can you recall it?"</li>
+      <li>"Please reverse the payment I made yesterday"</li>
+      <li>"I need to recall an outgoing transfer"</li>
+    </ul>
+
+    <div class="section-label">Fields</div>
+    <table class="fields">
+      <thead><tr><th style="width:40px"></th><th>Field</th><th>Label</th><th style="width:140px">Type</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td><span class="req-dot"></span></td><td class="field-name">document_number</td><td>Document number</td><td class="field-type">system <span class="flag flag-system">system</span></td><td class="field-note"></td></tr>
+        <tr><td><span class="req-dot"></span></td><td class="field-name">payment_transaction_ft_number</td><td>Payment transaction FT number</td><td class="field-type">text <span class="flag flag-extract">extract</span></td><td class="field-note">FT-prefixed reference, e.g., FT123456789</td></tr>
+        <tr><td><span class="req-dot"></span></td><td class="field-name">beneficiary_name</td><td>Beneficiary name</td><td class="field-type">text <span class="flag flag-extract">extract</span></td><td class="field-note"></td></tr>
+        <tr><td><span class="req-dot"></span></td><td class="field-name">payment_amount</td><td>Payment amount</td><td class="field-type">amount <span class="flag flag-extract">extract</span></td><td class="field-note"></td></tr>
+        <tr><td><span class="req-dot"></span></td><td class="field-name">payment_date</td><td>Payment date</td><td class="field-type">date <span class="flag flag-extract">extract</span></td><td class="field-note"></td></tr>
+        <tr><td><span class="req-empty"></span></td><td class="field-name">charges_to_be_paid_from_account</td><td>Charges to be paid from account</td><td class="field-type">account_select <span class="flag flag-extract">extract</span></td><td class="field-note"></td></tr>
+      </tbody>
+    </table>
+  </div>
+</article>
+
+<!-- ===================== ORDER 6 ===================== -->
+<article class="order" id="order-6">
+  <div class="order-head">
+    <span class="num">6</span>
+    <h3>Payment investigation</h3>
+    <div class="badges">
+      <span class="badge country">LV</span><span class="badge country">EE</span><span class="badge country">LT</span>
+      <span class="badge seg-private">Private</span><span class="badge seg-corporate">Corporate</span>
+    </div>
+  </div>
+  <div class="order-body">
+    <div class="section-label">Intent keywords</div>
+    <div class="intent-keywords">
+      <span class="kw">payment investigation</span><span class="kw">investigate payment</span>
+      <span class="kw">trace payment</span><span class="kw">where is my payment</span><span class="kw">missing payment</span><span class="kw">izsekot maksājumu</span>
+    </div>
+
+    <div class="section-label">Example customer messages</div>
+    <ul class="examples">
+      <li>"My payment hasn't arrived to the beneficiary"</li>
+      <li>"Can you investigate where my transfer went?"</li>
+      <li>"Trace the SWIFT payment I made last week"</li>
+    </ul>
+
+    <div class="section-label">Comments / open questions</div>
+    <div class="comments">
+      <ul>
+        <li>Currently only possible to investigate <b>outgoing</b> payments (FT number is needed).</li>
+        <li>Future: possibility to select incoming/outgoing payment, then the flow changes.</li>
+      </ul>
+    </div>
+
+    <div class="section-label">Fields</div>
+    <table class="fields">
+      <thead><tr><th style="width:40px"></th><th>Field</th><th>Label</th><th style="width:140px">Type</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td><span class="req-dot"></span></td><td class="field-name">document_number</td><td>Document number</td><td class="field-type">system <span class="flag flag-system">system</span></td><td class="field-note"></td></tr>
+        <tr><td><span class="req-dot"></span></td><td class="field-name">payment_transaction_ft_number</td><td>Payment transaction FT number</td><td class="field-type">text <span class="flag flag-extract">extract</span></td><td class="field-note">Required for outgoing</td></tr>
+        <tr><td><span class="req-dot"></span></td><td class="field-name">beneficiary_name</td><td>Beneficiary name</td><td class="field-type">text <span class="flag flag-extract">extract</span></td><td class="field-note"></td></tr>
+        <tr><td><span class="req-dot"></span></td><td class="field-name">payment_amount</td><td>Payment amount</td><td class="field-type">amount <span class="flag flag-extract">extract</span></td><td class="field-note"></td></tr>
+        <tr><td><span class="req-dot"></span></td><td class="field-name">payment_date</td><td>Payment date</td><td class="field-type">date <span class="flag flag-extract">extract</span></td><td class="field-note"></td></tr>
+        <tr><td><span class="req-empty"></span></td><td class="field-name">charges_to_be_paid_from_account</td><td>Charges to be paid from account</td><td class="field-type">account_select <span class="flag flag-extract">extract</span></td><td class="field-note"></td></tr>
+      </tbody>
+    </table>
+  </div>
+</article>
+
+<!-- ===================== ORDER 7 ===================== -->
+<article class="order" id="order-7">
+  <div class="order-head">
+    <span class="num">7</span>
+    <h3>Order payment confirmation document or SWIFT request copy</h3>
+    <div class="badges">
+      <span class="badge country">LV</span><span class="badge country">EE</span><span class="badge country">LT</span>
+      <span class="badge seg-private">Private</span><span class="badge seg-corporate">Corporate</span>
+    </div>
+  </div>
+  <div class="order-body">
+    <div class="section-label">Intent keywords</div>
+    <div class="intent-keywords">
+      <span class="kw">payment confirmation</span><span class="kw">swift copy</span><span class="kw">swift confirmation</span>
+      <span class="kw">proof of payment</span><span class="kw">MT103</span><span class="kw">payment receipt</span><span class="kw">maksājuma apstiprinājums</span>
+    </div>
+
+    <div class="section-label">Example customer messages</div>
+    <ul class="examples">
+      <li>"I need a SWIFT copy for a payment I made"</li>
+      <li>"Please send me a payment confirmation document"</li>
+      <li>"Can I get the MT103 for transaction FT123…"</li>
+    </ul>
+
+    <div class="section-label">Comments / open questions</div>
+    <div class="comments">
+      <ul>
+        <li>Need to check — how are these orders delivered? Bank's e-signature?</li>
+      </ul>
+    </div>
+
+    <div class="section-label">Fields</div>
+    <table class="fields">
+      <thead><tr><th style="width:40px"></th><th>Field</th><th>Label</th><th style="width:140px">Type</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td><span class="req-dot"></span></td><td class="field-name">document_number</td><td>Document number</td><td class="field-type">system <span class="flag flag-system">system</span></td><td class="field-note"></td></tr>
+        <tr><td><span class="req-dot"></span></td><td class="field-name">please_prepare</td><td>Please prepare</td><td class="field-type">select <span class="flag flag-extract">extract</span></td><td class="field-note">Type of document. <b>Fixed 2-option list</b>; selection does not change any other field.</td></tr>
+        <tr><td colspan="5"><div class="options"><b>Options:</b><ul>
+          <li>payment confirmation document</li>
+          <li>SWIFT request copy</li>
+        </ul></div></td></tr>
+        <tr><td><span class="req-dot"></span></td><td class="field-name">payment_transaction_ft_number</td><td>Payment transaction FT number</td><td class="field-type">text <span class="flag flag-extract">extract</span></td><td class="field-note"></td></tr>
+        <tr><td><span class="req-dot"></span></td><td class="field-name">beneficiary_name</td><td>Beneficiary name</td><td class="field-type">text <span class="flag flag-extract">extract</span></td><td class="field-note"></td></tr>
+        <tr><td><span class="req-dot"></span></td><td class="field-name">payment_amount</td><td>Payment amount</td><td class="field-type">amount <span class="flag flag-extract">extract</span></td><td class="field-note"></td></tr>
+        <tr><td><span class="req-dot"></span></td><td class="field-name">payment_date</td><td>Payment date</td><td class="field-type">date <span class="flag flag-extract">extract</span></td><td class="field-note"></td></tr>
+        <tr><td><span class="req-dot"></span></td><td class="field-name">ordered_copy_receipt_way</td><td>Ordered copy receipt way</td><td class="field-type">select <span class="flag flag-extract">extract</span></td><td class="field-note">How customer wants to receive it. <b>Fixed 2-option list.</b> Selecting "e-mail address" reveals a conditional E-mail field (see below).</td></tr>
+        <tr><td colspan="5"><div class="options"><b>Options:</b><ul>
+          <li>e-mail address <span style="color: var(--citadele-purple);">→ reveals required E-mail field</span></li>
+          <li>online bank <span style="color: var(--citadele-grey);">→ no additional fields</span></li>
+        </ul></div></td></tr>
+        <tr><td><span class="req-empty"></span></td><td class="field-name">email</td><td>E-mail</td><td class="field-type">text <span class="flag flag-extract">extract</span></td><td class="field-note"><b>Conditional</b> — appears (and is required) only when ordered_copy_receipt_way = "e-mail address".</td></tr>
+        <tr><td><span class="req-empty"></span></td><td class="field-name">charges_to_be_paid_from_account</td><td>Charges to be paid from account</td><td class="field-type">account_select <span class="flag flag-extract">extract</span></td><td class="field-note"></td></tr>
+      </tbody>
+    </table>
+  </div>
+</article>
+
+<!-- ===================== ORDER 8 ===================== -->
+<article class="order" id="order-8">
+  <div class="order-head">
+    <span class="num">8</span>
+    <h3>Claim on unsuccessful operation in ATM</h3>
+    <div class="badges">
+      <span class="badge country">LV</span><span class="badge country">EE</span>
+      <span class="badge seg-private">Private</span><span class="badge seg-corporate">Corporate</span>
+    </div>
+  </div>
+  <div class="order-body">
+    <div class="section-label">Intent keywords</div>
+    <div class="intent-keywords">
+      <span class="kw">ATM problem</span><span class="kw">ATM didn't give cash</span><span class="kw">ATM dispensed less</span>
+      <span class="kw">ATM ate my card</span><span class="kw">ATM error</span><span class="kw">bankomāts neizdeva naudu</span>
+    </div>
+
+    <div class="section-label">Example customer messages</div>
+    <ul class="examples">
+      <li>"The ATM didn't give me the cash but the money was deducted"</li>
+      <li>"I deposited 200 EUR in the ATM but only 100 was credited"</li>
+      <li>"ATM swallowed my money"</li>
+    </ul>
+
+    <div class="section-label">Comments / open questions</div>
+    <div class="comments">
+      <ul>
+        <li>Customers often write additional details — is it OK to ignore those entirely?</li>
+        <li>This document should also work for Estonia (EE).</li>
+        <li>AI should know addresses of Citadele ATMs — customers do not indicate the bank name.</li>
+      </ul>
+    </div>
+
+    <div class="section-label">Fields</div>
+    <table class="fields">
+      <thead><tr><th style="width:40px"></th><th>Field</th><th>Label</th><th style="width:140px">Type</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td><span class="req-dot"></span></td><td class="field-name">document_number</td><td>Document number</td><td class="field-type">system <span class="flag flag-system">system</span></td><td class="field-note"></td></tr>
+        <tr><td><span class="req-dot"></span></td><td class="field-name">payment_card</td><td>Payment card</td><td class="field-type">card_select <span class="flag flag-extract">extract</span></td><td class="field-note"></td></tr>
+        <tr><td><span class="req-dot"></span></td><td class="field-name">atm_location_type</td><td>Where unsuccessful operation was performed</td><td class="field-type">radio <span class="flag flag-extract">extract</span></td><td class="field-note">in Citadele bank ATM / in other bank ATM — AI infers from address</td></tr>
+        <tr><td><span class="req-empty"></span></td><td class="field-name">atm_name</td><td>ATM name</td><td class="field-type">text <span class="flag flag-extract">extract</span></td><td class="field-note"></td></tr>
+        <tr><td><span class="req-dot"></span></td><td class="field-name">atm_address</td><td>ATM address</td><td class="field-type">text <span class="flag flag-extract">extract</span></td><td class="field-note"></td></tr>
+        <tr><td><span class="req-dot"></span></td><td class="field-name">operation_time_and_date</td><td>Operation time and date</td><td class="field-type">datetime <span class="flag flag-extract">extract</span></td><td class="field-note"></td></tr>
+        <tr><td><span class="req-dot"></span></td><td class="field-name">operation_amount_and_currency</td><td>Operation amount and currency</td><td class="field-type">amount <span class="flag flag-extract">extract</span></td><td class="field-note">EUR shown as fixed label in the screen</td></tr>
+        <tr><td><span class="req-dot"></span></td><td class="field-name">performed_operation</td><td>Indicate performed operation</td><td class="field-type">radio <span class="flag flag-extract">extract</span></td><td class="field-note">Cash withdrawal / Cash deposit</td></tr>
+      </tbody>
+    </table>
+  </div>
+</article>
+
+<!-- ===================== ORDER 9 ===================== -->
+<article class="order" id="order-9">
+  <div class="order-head">
+    <span class="num">9</span>
+    <h3>Reference application form</h3>
+    <div class="badges">
+      <span class="badge country">LV</span><span class="badge country">EE</span><span class="badge country">LT</span>
+      <span class="badge seg-private">Private</span><span class="badge seg-corporate">Corporate</span>
+    </div>
+  </div>
+  <div class="order-body">
+    <div class="section-label">Intent keywords</div>
+    <div class="intent-keywords">
+      <span class="kw">reference</span><span class="kw">bank reference</span><span class="kw">account reference</span>
+      <span class="kw">letter of reference</span><span class="kw">balance confirmation</span><span class="kw">izziņa</span><span class="kw">bankas izziņa</span>
+    </div>
+
+    <div class="section-label">Example customer messages</div>
+    <ul class="examples">
+      <li>"I need a bank reference for my visa application"</li>
+      <li>"Please provide a confirmation that I have an account with Citadele"</li>
+      <li>"I need a letter showing my account balance"</li>
+    </ul>
+
+    <div class="section-label">Fields</div>
+    <table class="fields">
+      <thead><tr><th style="width:40px"></th><th>Field</th><th>Label</th><th style="width:160px">Type</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td><span class="req-dot"></span></td><td class="field-name">document_number</td><td>Document number</td><td class="field-type">system <span class="flag flag-system">system</span></td><td class="field-note"></td></tr>
+        <tr><td><span class="req-dot"></span></td><td class="field-name">account_scope</td><td>Account scope</td><td class="field-type">radio <span class="flag flag-extract">extract</span></td><td class="field-note">one account / all accounts</td></tr>
+        <tr><td><span class="req-empty"></span></td><td class="field-name">account_selection</td><td>Account</td><td class="field-type">account_select <span class="flag flag-extract">extract</span></td><td class="field-note">Required if scope = one account</td></tr>
+        <tr><td><span class="req-dot"></span></td><td class="field-name">language</td><td>Language</td><td class="field-type">select <span class="flag flag-extract">extract</span></td><td class="field-note">Language of the reference (LV/EN/RU/…)</td></tr>
+        <tr><td><span class="req-dot"></span></td><td class="field-name">reference_submission_to</td><td>The reference is for submission to</td><td class="field-type">select <span class="flag flag-extract">extract</span></td><td class="field-note">Recipient. <b>Fixed 3-option list</b>; selection does not change any other field.</td></tr>
+        <tr><td colspan="5"><div class="options"><b>Options:</b><ul>
+          <li>The Office of Citizenship and Migration Affairs</li>
+          <li>The Latvian Register of Enterprises</li>
+          <li>by request</li>
+        </ul></div></td></tr>
+        <tr><td><span class="req-dot"></span></td><td class="field-name">method_of_receiving_reference</td><td>Method of receiving reference</td><td class="field-type">select <span class="flag flag-extract">extract</span></td><td class="field-note"><b>Fixed 2-option list.</b> Selecting "at a branch" reveals a conditional List of branches field (see below).</td></tr>
+        <tr><td colspan="5"><div class="options"><b>Options:</b><ul>
+          <li>at a branch <span style="color: var(--citadele-purple);">→ reveals required List of branches field</span></li>
+          <li>online bank (PDF format) <span style="color: var(--citadele-grey);">→ no additional fields</span></li>
+        </ul></div></td></tr>
+        <tr><td><span class="req-empty"></span></td><td class="field-name">list_of_branches</td><td>List of branches</td><td class="field-type">select <span class="flag flag-extract">extract</span></td><td class="field-note"><b>Conditional</b> — appears (and is required) only when method_of_receiving_reference = "at a branch". 12 branches grouped Riga / Latvia.</td></tr>
+        <tr><td colspan="5"><div class="options"><b>Options (Riga):</b><ul>
+          <li>Akropole, Latgales iela 257B</li>
+          <li>Citadele branch, Republikas laukums 2A</li>
+          <li>Domina, Ieriku iela 3</li>
+          <li>Spice Home, Jaunmoku iela 13</li>
+        </ul><b style="display:block;margin-top:6px;">Options (Latvia):</b><ul>
+          <li>Daugavpils branch, Rigas iela 34</li>
+          <li>Jelgava branch, Matera iela 23/25</li>
+          <li>Liepaja branch, Radio iela 19-1N</li>
+          <li>Partizanu street 14, Balvi</li>
+          <li>Rezekne branch, Galdnieku iela 8</li>
+          <li>Rigas street 7, Limbazi</li>
+          <li>Rigas street 77, Livani</li>
+          <li>Valmiera branch, Diakonata iela 6</li>
+        </ul></div></td></tr>
+        <tr><td><span class="req-dot"></span></td><td class="field-name">reference_information</td><td>Information required within the reference</td><td class="field-type">checkbox_group <span class="flag flag-extract">extract</span></td><td class="field-note">See options below</td></tr>
+        <tr><td colspan="5"><div class="options"><b>Options:</b><ul>
+          <li>balance on the account</li>
+          <li>existence of an account / credit limit / cards linked to the account</li>
+          <li>positive account balance (without specifying the amount)</li>
+          <li>term deposit agreement</li>
+          <li>account closure (with date)</li>
+          <li>equity capital payment (or increase)</li>
+          <li>outstanding consumer loan balance (private individuals)</li>
+          <li>outstanding balance of a particular debt per repayment agreement</li>
+          <li>outstanding balance per credit card limit</li>
+          <li>terms of a payment account (active/closed)</li>
+          <li>non-existence of credit obligations</li>
+          <li>account balance and ID document information</li>
+          <li>other</li>
+        </ul></div></td></tr>
+        <tr><td><span class="req-empty"></span></td><td class="field-name">charges_to_be_paid_from_account</td><td>Charges to be paid from account</td><td class="field-type">account_select <span class="flag flag-extract">extract</span></td><td class="field-note"></td></tr>
+      </tbody>
+    </table>
+  </div>
+</article>
+
+<!-- ===================== ORDER 10 ===================== -->
+<article class="order" id="order-10">
+  <div class="order-head">
+    <span class="num">10</span>
+    <h3>Account and/or card close order</h3>
+    <div class="badges">
+      <span class="badge country">LV</span><span class="badge country">EE</span><span class="badge country">LT</span>
+      <span class="badge seg-private">Private</span><span class="badge seg-corporate">Corporate</span>
+    </div>
+  </div>
+  <div class="order-body">
+    <div class="section-label">Intent keywords</div>
+    <div class="intent-keywords">
+      <span class="kw">close account</span><span class="kw">close card</span><span class="kw">cancel account</span>
+      <span class="kw">cancel card</span><span class="kw">terminate account</span><span class="kw">slēgt kontu</span><span class="kw">slēgt karti</span>
+    </div>
+
+    <div class="section-label">Example customer messages</div>
+    <ul class="examples">
+      <li>"Please close my account"</li>
+      <li>"I want to cancel my credit card"</li>
+      <li>"Close the account but keep the card"</li>
+      <li>"Close the account and all cards attached to it"</li>
+    </ul>
+
+    <div class="section-label">Comments / open questions</div>
+    <div class="comments">
+      <ul>
+        <li>Currently only possible to close one account/card at a time. <b>Open question:</b> option to select multiple accounts?</li>
+        <li><b>Open question:</b> free-form text space for comments OR a structured way to indicate which account to transfer the money to?</li>
+        <li><b>Open question:</b> are all accounts available in the selection? (to check — Anna Laiviņa)</li>
+      </ul>
+    </div>
+
+    <div class="section-label">Fields</div>
+    <table class="fields">
+      <thead><tr><th style="width:40px"></th><th>Field</th><th>Label</th><th style="width:140px">Type</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td><span class="req-dot"></span></td><td class="field-name">document_number</td><td>Document number</td><td class="field-type">system <span class="flag flag-system">system</span></td><td class="field-note"></td></tr>
+        <tr><td><span class="req-dot"></span></td><td class="field-name">close_reason</td><td>Account/card close reason</td><td class="field-type">textarea <span class="flag flag-extract">extract</span></td><td class="field-note"></td></tr>
+        <tr><td><span class="req-dot"></span></td><td class="field-name">close_scope</td><td>Close scope</td><td class="field-type">radio <span class="flag flag-extract">extract</span></td><td class="field-note">See options below</td></tr>
+        <tr><td colspan="5"><div class="options"><b>Options:</b><ul>
+          <li>Please close the account</li>
+          <li>Please close account and all payment cards attached to this account</li>
+          <li>Please close payment cards keeping open the account to which these cards were attached</li>
+        </ul></div></td></tr>
+        <tr><td><span class="req-dot"></span></td><td class="field-name">target_account_or_card</td><td>Account or card to close</td><td class="field-type">account_select <span class="flag flag-extract">extract</span></td><td class="field-note">Selection list adapts to close_scope (account vs cards)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</article>
+
+<!-- ===================== ORDER 11 ===================== -->
+<article class="order" id="order-11">
+  <div class="order-head">
+    <span class="num">11</span>
+    <h3>Identification document image submission</h3>
+    <div class="badges">
+      <span class="badge country">LV</span><span class="badge country">EE</span><span class="badge country">LT</span>
+      <span class="badge seg-private">Private</span><span class="badge seg-corporate">Corporate</span>
+    </div>
+  </div>
+  <div class="order-body">
+    <div class="section-label">Intent keywords</div>
+    <div class="intent-keywords">
+      <span class="kw">new ID</span><span class="kw">new passport</span><span class="kw">new identification</span>
+      <span class="kw">passport renewal</span><span class="kw">ID expired</span><span class="kw">submit new ID</span><span class="kw">jauna ID karte</span>
+    </div>
+
+    <div class="section-label">Example customer messages</div>
+    <ul class="examples">
+      <li>"I have a new passport, where do I submit it?"</li>
+      <li>"My ID card was renewed, I need to update it with the bank"</li>
+      <li>"Submit new identification document"</li>
+    </ul>
+
+    <div class="section-label">Fields</div>
+    <table class="fields">
+      <thead><tr><th style="width:40px"></th><th>Field</th><th>Label</th><th style="width:140px">Type</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td><span class="req-dot"></span></td><td class="field-name">document_number</td><td>Document number</td><td class="field-type">system <span class="flag flag-system">system</span></td><td class="field-note"></td></tr>
+        <tr><td><span class="req-dot"></span></td><td class="field-name">id_document_files</td><td>Documents attached</td><td class="field-type">file_upload</td><td class="field-note">Both sides for ID/residence permit; full opening for passport</td></tr>
+      </tbody>
+    </table>
+  </div>
+</article>
+
+<!-- ===================== ORDER 12 ===================== -->
+<article class="order" id="order-12">
+  <div class="order-head">
+    <span class="num">12</span>
+    <h3>Submit 'Know Your Client' documents</h3>
+    <div class="badges">
+      <span class="badge country">LV</span><span class="badge country">EE</span><span class="badge country">LT</span>
+      <span class="badge seg-private">Private</span><span class="badge seg-corporate">Corporate</span>
+    </div>
+  </div>
+  <div class="order-body">
+    <div class="section-label">Intent keywords</div>
+    <div class="intent-keywords">
+      <span class="kw">KYC</span><span class="kw">know your client</span><span class="kw">source of funds</span>
+      <span class="kw">questionnaire</span><span class="kw">KYC update</span><span class="kw">izcelsmes dokumenti</span>
+    </div>
+
+    <div class="section-label">Example customer messages</div>
+    <ul class="examples">
+      <li>"I want to submit KYC documents the bank requested"</li>
+      <li>"Here are the documents proving source of funds"</li>
+      <li>"Submit my KYC paperwork"</li>
+    </ul>
+
+    <div class="section-label">Comments / open questions</div>
+    <div class="comments">
+      <ul>
+        <li><b>Open question:</b> add a category for documents being attached (e.g., Payment confirmation / Additional document request). What does this solve for the customer?</li>
+      </ul>
+    </div>
+
+    <div class="section-label">Fields</div>
+    <table class="fields">
+      <thead><tr><th style="width:40px"></th><th>Field</th><th>Label</th><th style="width:140px">Type</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td><span class="req-dot"></span></td><td class="field-name">document_number</td><td>Document number</td><td class="field-type">system <span class="flag flag-system">system</span></td><td class="field-note"></td></tr>
+        <tr><td><span class="req-dot"></span></td><td class="field-name">information_to_the_bank</td><td>Information to the Bank</td><td class="field-type">textarea <span class="flag flag-extract">extract</span></td><td class="field-note">Free-text explanation of what is being submitted</td></tr>
+        <tr><td><span class="req-empty"></span></td><td class="field-name">document_category</td><td>Document category</td><td class="field-type">select <span class="flag flag-extract">extract</span></td><td class="field-note">Proposed future field — Payment confirmation / Additional document request</td></tr>
+        <tr><td><span class="req-dot"></span></td><td class="field-name">kyc_document_files</td><td>Documents</td><td class="field-type">file_upload</td><td class="field-note"></td></tr>
+      </tbody>
+    </table>
+  </div>
+</article>
+
+<!-- ===================== ORDER 0 (FALLBACK) ===================== -->
+<article class="order fallback" id="order-0">
+  <div class="order-head">
+    <span class="num">0</span>
+    <h3>Free-form Order to the bank <span style="font-size:13px; color: var(--citadele-grey); font-weight:400;">— fallback only</span></h3>
+    <div class="badges">
+      <span class="badge country">LV</span><span class="badge country">EE</span><span class="badge country">LT</span>
+      <span class="badge seg-private">Private</span><span class="badge seg-corporate">Corporate</span>
+    </div>
+  </div>
+  <div class="order-body">
+    <div class="section-label">When to use</div>
+    <p style="margin: 0 0 4px; color: var(--citadele-grey); font-size: 13px;">
+      Use only if the AI agent cannot map the customer message to any of the 12 structured orders above.
+      Otherwise the agent should always route to the matched structured order and pre-fill its fields — that is the entire point of this catalogue.
+    </p>
+
+    <div class="section-label">Fields</div>
+    <table class="fields">
+      <thead><tr><th style="width:40px"></th><th>Field</th><th>Label</th><th style="width:140px">Type</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td><span class="req-dot"></span></td><td class="field-name">document_number</td><td>Document number</td><td class="field-type">system <span class="flag flag-system">system</span></td><td class="field-note"></td></tr>
+        <tr><td><span class="req-dot"></span></td><td class="field-name">subject</td><td>Subject</td><td class="field-type">text <span class="flag flag-extract">extract</span></td><td class="field-note"></td></tr>
+        <tr><td><span class="req-dot"></span></td><td class="field-name">account_number_for_authorization</td><td>Account number for authorization</td><td class="field-type">account_select <span class="flag flag-extract">extract</span></td><td class="field-note"></td></tr>
+        <tr><td><span class="req-dot"></span></td><td class="field-name">order</td><td>Order (free text)</td><td class="field-type">textarea <span class="flag flag-extract">extract</span></td><td class="field-note">Verbatim customer text</td></tr>
+        <tr><td><span class="req-empty"></span></td><td class="field-name">supporting_documents</td><td>Supporting documents</td><td class="field-type">file_upload</td><td class="field-note"></td></tr>
+      </tbody>
+    </table>
+  </div>
+</article>
+
+</section>
+
+<footer>
+  Reference compiled from <code>FFO_to_structured_FFO_in_IB.pdf</code>. Companion machine-readable schema:
+  <code>ffo_orders_schema.json</code>. <br>
+  86 fields across 12 structured orders + 1 free-form fallback. Use this catalogue to drive AI-agent intent routing
+  and field pre-fill from customer free-text messages.
+</footer>
+
+</body>
+</html>
